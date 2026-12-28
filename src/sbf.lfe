@@ -85,7 +85,7 @@
 
 (defun test_http (url username wordlist-file)
   "Test HTTP endpoint with username and wordlist
-   Example: (sbf:test_http \"http://example.com/login\" \"admin\" \"wordlist.txt\")"
+   Example: (sbf:test_http "http://example.com/login" "admin" "wordlist.txt")"
   (let ((pattern-config
          (list (tuple 'type 'wordlist)
                (tuple 'filename wordlist-file)))
@@ -102,7 +102,7 @@
 
 (defun test_wordlist (wordlist-file test-fn)
   "Test patterns from wordlist using custom function
-   Example: (sbf:test_wordlist \"passwords.txt\" (lambda (p) (== p \"secret\")))"
+   Example: (sbf:test_wordlist "passwords.txt" (lambda (p) (== p "secret")))"
   (let ((pattern-config
          (list (tuple 'type 'wordlist)
                (tuple 'filename wordlist-file)))
