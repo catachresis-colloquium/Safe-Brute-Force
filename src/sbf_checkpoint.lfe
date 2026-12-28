@@ -166,7 +166,7 @@
        (let ((timestamp (maps:get 'timestamp checkpoint)))
          (if (< timestamp cutoff-time)
            (delete (maps:get 'id checkpoint))
-           'ok))))
+           'ok)))
      all-checkpoints)))
 
 (defun get_checkpoint_info (checkpoint-id)
