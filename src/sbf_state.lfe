@@ -91,7 +91,7 @@
 
 (defun running
   ;; Handle attempt recording
-  (('call from (tuple 'attempt pattern result) data)
+  (((tuple 'call from) (tuple 'attempt pattern result) data)
    (let* ((count (+ 1 (maps:get 'attempt_count data)))
           (pause-interval (maps:get 'pause_interval data))
           (safety-enabled (maps:get 'safety_enabled data))
@@ -120,12 +120,12 @@
                 (list (tuple 'reply from (tuple 'ok 'running count)))))))
 
   ;; Handle manual pause
-  (('call from 'pause data)
+  (((tuple 'call from) 'pause data)
    (tuple 'next_state 'paused data
           (list (tuple 'reply from 'ok))))
 
   ;; Get status
-  (('call from 'get_status data)
+  (((tuple 'call from) 'get_status data)
    (let ((status (map 'state 'running
                       'attempts (maps:get 'attempt_count data)
                       'successes (maps:get 'success_count data))))
@@ -133,12 +133,12 @@
             (list (tuple 'reply from status)))))
 
   ;; Get detailed stats
-  (('call from 'get_stats data)
+  (((tuple 'call from) 'get_stats data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (format-stats data 'running)))))
 
   ;; Reset counters
-  (('call from 'reset data)
+  (((tuple 'call from) 'reset data)
    (let ((data1 (-> data
                     (maps:put 'attempt_count 0)
                     (maps:put 'success_count 0)
@@ -158,7 +158,7 @@
 
 (defun waiting_confirmation
   ;; Handle resume
-  (('call from 'resume data)
+  (((tuple 'call from) 'resume data)
    (let ((batch (+ 1 (maps:get 'current_batch data)))
          (data1 (maps:put 'current_batch batch data)))
      (io:format "~n[SafeBruteForce] Batch ~p complete. Resuming...~n" (list batch))
@@ -166,17 +166,17 @@
             (list (tuple 'reply from 'ok)))))
 
   ;; Handle stop
-  (('call from 'stop data)
+  (((tuple 'call from) 'stop data)
    (tuple 'next_state 'stopped data
           (list (tuple 'reply from 'ok))))
 
   ;; Handle attempts while waiting (should be queued)
-  (('call from (tuple 'attempt _ _) data)
+  (((tuple 'call from) (tuple 'attempt _ _) data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (tuple 'error 'waiting_confirmation)))))
 
   ;; Get status
-  (('call from 'get_status data)
+  (((tuple 'call from) 'get_status data)
    (let ((status (map 'state 'waiting_confirmation
                       'attempts (maps:get 'attempt_count data)
                       'successes (maps:get 'success_count data)
@@ -185,7 +185,7 @@
             (list (tuple 'reply from status)))))
 
   ;; Get stats
-  (('call from 'get_stats data)
+  (((tuple 'call from) 'get_stats data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (format-stats data 'waiting_confirmation)))))
 
@@ -199,18 +199,18 @@
 
 (defun paused
   ;; Handle resume
-  (('call from 'resume data)
+  (((tuple 'call from) 'resume data)
    (io:format "[SafeBruteForce] Resuming from manual pause...~n")
    (tuple 'next_state 'running data
           (list (tuple 'reply from 'ok))))
 
   ;; Already paused
-  (('call from 'pause data)
+  (((tuple 'call from) 'pause data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (tuple 'already 'paused)))))
 
   ;; Get status
-  (('call from 'get_status data)
+  (((tuple 'call from) 'get_status data)
    (let ((status (map 'state 'paused
                       'attempts (maps:get 'attempt_count data)
                       'successes (maps:get 'success_count data)
@@ -219,7 +219,7 @@
             (list (tuple 'reply from status)))))
 
   ;; Get stats
-  (('call from 'get_stats data)
+  (((tuple 'call from) 'get_stats data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (format-stats data 'paused)))))
 
@@ -233,7 +233,7 @@
 
 (defun stopped
   ;; Get status
-  (('call from 'get_status data)
+  (((tuple 'call from) 'get_status data)
    (let ((status (map 'state 'stopped
                       'attempts (maps:get 'attempt_count data)
                       'successes (maps:get 'success_count data))))
@@ -241,12 +241,12 @@
             (list (tuple 'reply from status)))))
 
   ;; Get stats
-  (('call from 'get_stats data)
+  (((tuple 'call from) 'get_stats data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (format-stats data 'stopped)))))
 
   ;; Everything else is rejected
-  (('call from _ data)
+  (((tuple 'call from) _ data)
    (tuple 'keep_state_and_data
           (list (tuple 'reply from (tuple 'error 'stopped)))))
 
@@ -259,7 +259,7 @@
 ;;; ============================================================
 
 (defun handle-common-event
-  (('call from 'stop data state)
+  (((tuple 'call from) 'stop data state)
    (tuple 'next_state 'stopped data
           (list (tuple 'reply from 'ok))))
   ((event-type event data state)
