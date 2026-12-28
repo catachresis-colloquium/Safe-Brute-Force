@@ -114,7 +114,7 @@
 
 (defun format-results-for-file (results)
   "Format results as text for file output"
-  (let ((timestamp (format-timestamp (erlang:system_time 'second)))
+  (let* ((timestamp (format-timestamp (erlang:system_time 'second)))
         (header (++ "SafeBruteForce Results\n"
                    "Generated: " timestamp "\n"
                    "=====================================\n\n"))
