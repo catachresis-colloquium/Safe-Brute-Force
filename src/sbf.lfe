@@ -219,7 +219,7 @@
   (('() _ _ _)
    'ok)
   (((cons batch rest) target-config current total)
-   (sbf_output:print_progress (* current batch-size) (* total batch-size))
+   (sbf_output:print_progress (* current (length batch)) (* total (length batch)))
    (case (sbf_executor:execute_batch batch target-config)
      ((tuple 'ok _results)
       ;; Check if we need to wait for user confirmation
@@ -228,7 +228,7 @@
          (io:format "~n~n")
          (io:format "+================================================+~n")
          (io:format "|  [STOP] PAUSED - Safety Checkpoint                 |~n")
-         (io:format "|  Completed ~B attempts                          ~n" (list (* current batch-size)))
+         (io:format "|  Completed ~B attempts                          ~n" (list (* current (length batch))))
          (io:format "|  Call (sbf:resume) to continue                 |~n")
          (io:format "|  Call (sbf:stats) to see results               |~n")
          (io:format "+================================================+~n")
