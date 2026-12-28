@@ -94,7 +94,7 @@ jobs:
           path: _build/
 
       - name: Run tests
-        run: rebar3 lfe test
+        run: rebar3 eunit
 
       - name: Upload test results
         if: always()
@@ -130,7 +130,7 @@ jobs:
           path: _build/
 
       - name: Run tests with coverage
-        run: rebar3 lfe test --cover
+        run: rebar3 eunit --cover
 
       - name: Generate coverage report
         run: rebar3 cover --verbose
@@ -221,18 +221,18 @@ jobs:
           echo "Checking RSR Bronze Level compliance..."
 
           echo "✓ Checking core documentation..."
-          test -f README.md || (echo "❌ README.md missing" && exit 1)
+          test -f README.adoc || (echo "❌ README.adoc missing" && exit 1)
           test -f LICENSE || (echo "❌ LICENSE missing" && exit 1)
-          test -f CHANGELOG.md || (echo "❌ CHANGELOG.md missing" && exit 1)
-          test -f CODE_OF_CONDUCT.md || (echo "❌ CODE_OF_CONDUCT.md missing" && exit 1)
-          test -f MAINTAINERS.md || (echo "❌ MAINTAINERS.md missing" && exit 1)
+          test -f CHANGELOG.adoc || (echo "❌ CHANGELOG.adoc missing" && exit 1)
+          test -f CODE_OF_CONDUCT.adoc || (echo "❌ CODE_OF_CONDUCT.adoc missing" && exit 1)
+          test -f MAINTAINERS.adoc || (echo "❌ MAINTAINERS.adoc missing" && exit 1)
 
           echo "✓ Checking documentation directory..."
-          test -f docs/CONTRIBUTING.md || (echo "❌ CONTRIBUTING.md missing" && exit 1)
-          test -f docs/SECURITY.md || (echo "❌ SECURITY.md missing" && exit 1)
-          test -f docs/USAGE.md || (echo "❌ USAGE.md missing" && exit 1)
-          test -f docs/API_REFERENCE.md || (echo "❌ API_REFERENCE.md missing" && exit 1)
-          test -f docs/QUICKSTART.md || (echo "❌ QUICKSTART.md missing" && exit 1)
+          test -f docs/CONTRIBUTING.adoc || (echo "❌ CONTRIBUTING.md missing" && exit 1)
+          test -f docs/SECURITY.adoc || (echo "❌ SECURITY.md missing" && exit 1)
+          test -f docs/USAGE.adoc || (echo "❌ USAGE.md missing" && exit 1)
+          test -f docs/API_REFERENCE.adoc || (echo "❌ API_REFERENCE.md missing" && exit 1)
+          test -f docs/QUICKSTART.adoc || (echo "❌ QUICKSTART.md missing" && exit 1)
 
           echo "✓ Checking .well-known directory..."
           test -f .well-known/security.txt || (echo "❌ security.txt missing" && exit 1)
@@ -241,7 +241,7 @@ jobs:
 
           echo "✓ Checking build system..."
           test -f rebar.config || (echo "❌ rebar.config missing" && exit 1)
-          test -f Makefile || (echo "❌ Makefile missing" && exit 1)
+          test -f Justfile || (echo "❌ Justfile missing" && exit 1)
 
           echo ""
           echo "🎉 RSR Bronze Level Compliance: VERIFIED"
