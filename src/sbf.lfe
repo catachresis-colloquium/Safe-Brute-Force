@@ -1,4 +1,3 @@
-;;; -*- coding: utf-8 -*-
 ;;;; SafeBruteForce Main Entry Point
 ;;;; High-level API for running brute-force operations
 
@@ -60,7 +59,7 @@
          (batch-size (get-batch-size)))
     (io:format "[SafeBruteForce] Generated ~B patterns~n" (list total))
     (io:format "[SafeBruteForce] Batch size: ~B~n" (list batch-size))
-    (io:format "[SafeBruteForce] ⚠️  Pause every ~B attempts (safety enabled)~n"
+    (io:format "[SafeBruteForce] [!]  Pause every ~B attempts (safety enabled)~n"
                (list (get-pause-interval)))
     (io:format "~n")
 
@@ -123,7 +122,7 @@
         (target-config
          (list (tuple 'type 'function)
                (tuple 'function test-fn))))
-    (io:format "⚠️  Testing 10,000 PIN codes. This will take a while.~n")
+    (io:format "[!]  Testing 10,000 PIN codes. This will take a while.~n")
     (run pattern-config target-config)))
 
 (defun test_custom (pattern-list test-fn)
@@ -227,12 +226,12 @@
       (case (sbf_state:get_status)
         ((map 'state 'waiting_confirmation)
          (io:format "~n~n")
-         (io:format "╔════════════════════════════════════════════════╗~n")
-         (io:format "║  🛑 PAUSED - Safety Checkpoint                 ║~n")
-         (io:format "║  Completed ~B attempts                          ~n" (list (* current batch-size)))
-         (io:format "║  Call (sbf:resume) to continue                 ║~n")
-         (io:format "║  Call (sbf:stats) to see results               ║~n")
-         (io:format "╚════════════════════════════════════════════════╝~n")
+         (io:format "+================================================+~n")
+         (io:format "|  [STOP] PAUSED - Safety Checkpoint                 |~n")
+         (io:format "|  Completed ~B attempts                          ~n" (list (* current batch-size)))
+         (io:format "|  Call (sbf:resume) to continue                 |~n")
+         (io:format "|  Call (sbf:stats) to see results               |~n")
+         (io:format "+================================================+~n")
          (io:format "~n")
          ;; Wait for resume
          (wait-for-resume)
