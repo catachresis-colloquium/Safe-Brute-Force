@@ -153,12 +153,14 @@
     (io:format "║ Attempts/sec:    ~-30.2f ║~n" (list rate))
     (io:format "║ Success Rate:    ~-30.2f% ║~n" (list success-rate))
     (io:format "╚════════════════════════════════════════════════════╝~n")
-    (when (> (length patterns) 0)
-      (io:format "~nSuccessful Patterns:~n")
-      (lists:foreach
-       (lambda (pattern)
-         (io:format "  ✓ ~s~n" (list pattern)))
-       (lists:reverse patterns)))
+    (if (> (length patterns) 0)
+      (begin
+        (io:format "~nSuccessful Patterns:~n")
+        (lists:foreach
+         (lambda (pattern)
+           (io:format "  ✓ ~s~n" (list pattern)))
+         (lists:reverse patterns)))
+      'ok)
     (io:format "~n")))
 
 (defun print_progress (current total)
