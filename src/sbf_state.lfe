@@ -103,9 +103,8 @@
                    ('success
                     (let ((succ (+ 1 (maps:get 'success_count data2)))
                           (patterns (cons pattern (maps:get 'successful_patterns data2))))
-                      (-> data2
-                          (maps:put 'success_count succ)
-                          (maps:put 'successful_patterns patterns))))
+                      (maps:put 'successful_patterns patterns
+                                (maps:put 'success_count succ data2))))
                    ('failure
                     (maps:put 'failure_count
                               (+ 1 (maps:get 'failure_count data2))
@@ -139,12 +138,11 @@
 
   ;; Reset counters
   (((tuple 'call from) 'reset data)
-   (let ((data1 (-> data
-                    (maps:put 'attempt_count 0)
-                    (maps:put 'success_count 0)
-                    (maps:put 'failure_count 0)
-                    (maps:put 'successful_patterns '())
-                    (maps:put 'current_batch 0))))
+   (let ((data1 (maps:put 'current_batch 0
+                  (maps:put 'successful_patterns '()
+                    (maps:put 'failure_count 0
+                      (maps:put 'success_count 0
+                        (maps:put 'attempt_count 0 data)))))))
      (tuple 'keep_state data1
             (list (tuple 'reply from 'ok)))))
 
@@ -159,7 +157,7 @@
 (defun waiting_confirmation
   ;; Handle resume
   (((tuple 'call from) 'resume data)
-   (let ((batch (+ 1 (maps:get 'current_batch data)))
+   (let* ((batch (+ 1 (maps:get 'current_batch data)))
          (data1 (maps:put 'current_batch batch data)))
      (io:format "~n[SafeBruteForce] Batch ~p complete. Resuming...~n" (list batch))
      (tuple 'next_state 'running data1
