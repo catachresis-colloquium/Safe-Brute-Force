@@ -75,7 +75,7 @@
          (let ((state2 (maps:put 'tokens (- tokens count) state1)))
            (tuple 'reply 'ok state2))
          ;; Not enough tokens - wait a bit
-         (begin
+         (progn
            (timer:sleep (calculate-wait-time count (maps:get 'rate state1)))
            (handle_call (tuple 'acquire count) from (refill-tokens state1))))))
 
