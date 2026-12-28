@@ -116,7 +116,7 @@
 (defun track_batch (progress batch-size callback)
   "Track progress for batch processing
    Callback is called with updated progress after each batch"
-  (let ((current (maps:get 'current progress))
+  (let* ((current (maps:get 'current progress))
         (new-current (+ current batch-size))
         (updated (update progress new-current)))
     (funcall callback updated)
