@@ -1,4 +1,3 @@
-;;; -*- coding: utf-8 -*-
 ;;;; SafeBruteForce Output Manager
 ;;;; Handles result aggregation, filtering, and clean output formatting
 
@@ -54,13 +53,13 @@
    (map 'pattern pattern
         'result 'success
         'data data
-        'formatted (++ "[✓] " pattern " -> SUCCESS")))
+        'formatted (++ "[OK] " pattern " -> SUCCESS")))
 
   (((tuple pattern 'failure reason))
    (map 'pattern pattern
         'result 'failure
         'reason reason
-        'formatted (++ "[✗] " pattern " -> FAILED")))
+        'formatted (++ "[X] " pattern " -> FAILED")))
 
   (((tuple pattern 'error reason))
    (map 'pattern pattern
@@ -143,23 +142,23 @@
         (success-rate (maps:get 'success_rate_percent stats))
         (patterns (maps:get 'successful_patterns stats)))
     (io:format "~n")
-    (io:format "╔════════════════════════════════════════════════════╗~n")
-    (io:format "║       SafeBruteForce - Session Summary            ║~n")
-    (io:format "╠════════════════════════════════════════════════════╣~n")
-    (io:format "║ State:           ~-30s ║~n" (list state))
-    (io:format "║ Total Attempts:  ~-30B ║~n" (list attempts))
-    (io:format "║ Successes:       ~-30B ║~n" (list successes))
-    (io:format "║ Failures:        ~-30B ║~n" (list failures))
-    (io:format "║ Elapsed Time:    ~-30B seconds ║~n" (list elapsed))
-    (io:format "║ Attempts/sec:    ~-30.2f ║~n" (list rate))
-    (io:format "║ Success Rate:    ~-30.2f% ║~n" (list success-rate))
-    (io:format "╚════════════════════════════════════════════════════╝~n")
+    (io:format "+====================================================+~n")
+    (io:format "|       SafeBruteForce - Session Summary            |~n")
+    (io:format "+====================================================+~n")
+    (io:format "| State:           ~-30s |~n" (list state))
+    (io:format "| Total Attempts:  ~-30B |~n" (list attempts))
+    (io:format "| Successes:       ~-30B |~n" (list successes))
+    (io:format "| Failures:        ~-30B |~n" (list failures))
+    (io:format "| Elapsed Time:    ~-30B seconds |~n" (list elapsed))
+    (io:format "| Attempts/sec:    ~-30.2f |~n" (list rate))
+    (io:format "| Success Rate:    ~-30.2f% |~n" (list success-rate))
+    (io:format "+====================================================+~n")
     (if (> (length patterns) 0)
       (begin
         (io:format "~nSuccessful Patterns:~n")
         (lists:foreach
          (lambda (pattern)
-           (io:format "  ✓ ~s~n" (list pattern)))
+           (io:format "  OK ~s~n" (list pattern)))
          (lists:reverse patterns)))
       'ok)
     (io:format "~n")))
@@ -172,22 +171,22 @@
          (bar-width 50)
          (filled (round (/ (* percent bar-width) 100.0)))
          (empty (- bar-width filled))
-         (bar (++ (string:chars #\═ filled)
-                  (string:chars #\─ empty))))
+         (bar (++ (string:chars #\= filled)
+                  (string:chars #\- empty))))
     (io:format "\r[~s] ~.1f% (~B/~B)" (list bar percent current total))))
 
 (defun print_banner ()
   "Print SafeBruteForce banner"
   (io:format "~n")
-  (io:format "  ███████╗ █████╗ ███████╗███████╗    ██████╗ ███████╗~n")
-  (io:format "  ██╔════╝██╔══██╗██╔════╝██╔════╝    ██╔══██╗██╔════╝~n")
-  (io:format "  ███████╗███████║█████╗  █████╗      ██████╔╝█████╗  ~n")
-  (io:format "  ╚════██║██╔══██║██╔══╝  ██╔══╝      ██╔══██╗██╔══╝  ~n")
-  (io:format "  ███████║██║  ██║██║     ███████╗    ██████╔╝██║     ~n")
-  (io:format "  ╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝    ╚═════╝ ╚═╝     ~n")
+  (io:format "  #######+ #####+ #######+#######+    ######+ #######+~n")
+  (io:format "  ##+====+##+==##+##+====+##+====+    ##+==##+##+====+~n")
+  (io:format "  #######+#######|#####+  #####+      ######++#####+  ~n")
+  (io:format "  +====##|##+==##|##+==+  ##+==+      ##+==##+##+==+  ~n")
+  (io:format "  #######|##|  ##|##|     #######+    ######++##|     ~n")
+  (io:format "  +======++=+  +=++=+     +======+    +=====+ +=+     ~n")
   (io:format "~n")
   (io:format "  SafeBruteForce v0.1.0 - Controlled Ethical Testing~n")
-  (io:format "  ⚠️  For Authorized Security Testing Only ⚠️~n")
+  (io:format "  [!]  For Authorized Security Testing Only [!]~n")
   (io:format "~n"))
 
 ;;; ============================================================
