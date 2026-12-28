@@ -110,8 +110,9 @@
          (results (lists:map
                    (lambda (pattern)
                      ;; Rate limiting delay
-                     (when (> delay-ms 0)
-                       (timer:sleep delay-ms))
+                     (if (> delay-ms 0)
+                       (timer:sleep delay-ms)
+                       'ok)
                      ;; Execute single attempt
                      (let ((result (execute-single pattern target-type target-config state)))
                        ;; Record in state manager
@@ -149,7 +150,7 @@
          ('false (tuple 'ok 'failure 'no_match))
          (result (tuple 'ok 'success result)))
        (catch
-         ((tuple type error)
+         ((tuple type error _stacktrace)
           (tuple 'error (tuple type error)))))))
 
   ;; Mock target (for testing)
@@ -194,7 +195,7 @@
           ((tuple 'error reason)
            (tuple 'error reason))))
       (catch
-        ((tuple type error)
+        ((tuple type error _stacktrace)
          (tuple 'error (tuple type error)))))))
 
 (defun build-http-body (username-field username password-field password target-config)
@@ -219,10 +220,10 @@
   "Encode parameters as URL-encoded string"
   (string:join
    (lists:map
-    (lambda ((tuple key value))
+    (match-lambda ((tuple key value)
       (++ (url-encode (to-string key))
           "="
-          (url-encode (to-string value))))
+          (url-encode (to-string value)))))
     params)
    "&"))
 

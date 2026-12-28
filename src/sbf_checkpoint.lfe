@@ -50,7 +50,7 @@
           (let ((checkpoint-data (binary_to_term binary-data)))
             (tuple 'ok checkpoint-data))
           (catch
-            ((tuple type error)
+            ((tuple type error _stacktrace)
              (tuple 'error (tuple 'invalid_checkpoint type error))))))
        ((tuple 'error reason)
         (tuple 'error reason))))
@@ -164,8 +164,9 @@
     (lists:foreach
      (lambda (checkpoint)
        (let ((timestamp (maps:get 'timestamp checkpoint)))
-         (when (< timestamp cutoff-time)
-           (delete (maps:get 'id checkpoint)))))
+         (if (< timestamp cutoff-time)
+           (delete (maps:get 'id checkpoint))
+           'ok)))
      all-checkpoints)))
 
 (defun get_checkpoint_info (checkpoint-id)
@@ -190,7 +191,7 @@
                             'successes successes
                             'filepath filepath)))
           (catch
-            ((tuple type error)
+            ((tuple type error _stacktrace)
              (tuple 'error (tuple 'invalid_checkpoint type error))))))
        ((tuple 'error reason)
         (tuple 'error reason))))

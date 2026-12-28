@@ -1,0 +1,4 @@
+Contact: https://github.com/catachresis-colloquium/Safe-Brute-Force/security/advisories/new
+Expires: 2027-12-28T00:00:00.000Z
+Policy: https://github.com/catachresis-colloquium/Safe-Brute-Force/blob/main/SECURITY.adoc
+Preferred-Languages: en

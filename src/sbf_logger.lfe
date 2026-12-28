@@ -37,12 +37,13 @@
 
 (defun log (level message metadata)
   "Log message with metadata"
-  (let ((current-level (get_level))
+  (let* ((current-level (get_level))
         (msg-priority (level-priority level))
         (current-priority (level-priority current-level)))
-    (when (>= msg-priority current-priority)
+    (if (>= msg-priority current-priority)
       (let ((formatted (format-log-entry level message metadata)))
-        (io:format "~s~n" (list formatted))))))
+        (io:format "~s~n" (list formatted)))
+      'ok)))
 
 (defun debug (message)
   "Log debug message"
@@ -88,7 +89,7 @@
 
 (defun log_to_file (filename message)
   "Append log message to file"
-  (let ((timestamp (format-timestamp (erlang:system_time 'second)))
+  (let* ((timestamp (format-timestamp (erlang:system_time 'second)))
         (entry (++ "[" timestamp "] " message "\n")))
     (case (file:write_file filename (list_to_binary entry) '(append))
       ('ok 'ok)
@@ -102,7 +103,7 @@
 
 (defun format-log-entry (level message metadata)
   "Format log entry with timestamp and level"
-  (let ((timestamp (format-timestamp (erlang:system_time 'second)))
+  (let* ((timestamp (format-timestamp (erlang:system_time 'second)))
         (level-str (format-level level))
         (meta-str (format-metadata metadata)))
     (++ "[" timestamp "] " level-str " " message meta-str)))
@@ -112,8 +113,8 @@
   (('info)    "[INFO]   ")
   (('warning) "[WARNING]")
   (('error)   "[ERROR]  ")
-  (('success) "[✓]      ")
-  (('failure) "[✗]      "))
+  (('success) "[OK]      ")
+  (('failure) "[X]      "))
 
 (defun format-metadata (metadata)
   "Format metadata map as string"
@@ -123,8 +124,8 @@
         (++ " | "
             (string:join
              (lists:map
-              (lambda ((tuple key value))
-                (++ (atom_to_list key) "=" (format-value value)))
+              (match-lambda ((tuple key value)
+                (++ (atom_to_list key) "=" (format-value value))))
               pairs)
              ", ")))))
 

@@ -1,0 +1,2 @@
+# SafeBruteForce
+# Authorised security testing only. See SECURITY.adoc and docs/SECURITY.adoc.

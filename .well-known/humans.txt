@@ -1,0 +1,3 @@
+/* TEAM */
+Maintainer: Hyperpolymath (https://github.com/Hyperpolymath)
+Site: https://github.com/catachresis-colloquium/Safe-Brute-Force
