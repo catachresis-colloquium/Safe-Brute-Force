@@ -206,7 +206,7 @@
        (let ((pattern-fn (proplists:get_value 'function config)))
          (funcall pattern-fn)))
 
-      (_ (begin
+      (_ (progn
            (io:format "Error: Unknown pattern type ~p~n" (list type))
            '())))))
 
