@@ -26,9 +26,8 @@
 (defun update (progress current)
   "Update progress with current count"
   (let ((now (erlang:system_time 'second)))
-    (-> progress
-        (maps:put 'current current)
-        (maps:put 'last_update now))))
+    (maps:put 'last_update now
+              (maps:put 'current current progress))))
 
 (defun get_eta (progress)
   "Get estimated time remaining in seconds"
