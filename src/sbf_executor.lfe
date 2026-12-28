@@ -149,7 +149,7 @@
          ('false (tuple 'ok 'failure 'no_match))
          (result (tuple 'ok 'success result)))
        (catch
-         ((tuple type error)
+         ((tuple type error _stacktrace)
           (tuple 'error (tuple type error)))))))
 
   ;; Mock target (for testing)
@@ -194,7 +194,7 @@
           ((tuple 'error reason)
            (tuple 'error reason))))
       (catch
-        ((tuple type error)
+        ((tuple type error _stacktrace)
          (tuple 'error (tuple type error)))))))
 
 (defun build-http-body (username-field username password-field password target-config)
