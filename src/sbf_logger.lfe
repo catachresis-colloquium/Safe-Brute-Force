@@ -42,7 +42,7 @@
         (current-priority (level-priority current-level)))
     (if (>= msg-priority current-priority)
       (let ((formatted (format-log-entry level message metadata)))
-        (io:format \"~s~n\" (list formatted)))
+        (io:format "~s~n" (list formatted)))
       'ok)))
 
 (defun debug (message)
