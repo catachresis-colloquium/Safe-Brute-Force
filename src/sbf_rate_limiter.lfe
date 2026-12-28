@@ -81,9 +81,8 @@
 
   ;; Set rate
   (((tuple 'set_rate new-rate) _from state)
-   (let ((state1 (-> state
-                     (maps:put 'rate new-rate)
-                     (maps:put 'max_tokens new-rate))))
+   (let ((state1 (maps:put 'max_tokens new-rate
+                           (maps:put 'rate new-rate state))))
      (tuple 'reply 'ok state1)))
 
   ;; Get rate
@@ -130,9 +129,8 @@
          ;; Calculate tokens to add based on elapsed time
          (tokens-to-add (/ (* rate elapsed-ms) 1000.0))
          (new-tokens (min max-tokens (+ current-tokens tokens-to-add))))
-    (-> state
-        (maps:put 'tokens new-tokens)
-        (maps:put 'last_refill now))))
+    (maps:put 'last_refill now
+              (maps:put 'tokens new-tokens state))))
 
 (defun calculate-wait-time (needed-tokens rate)
   "Calculate milliseconds to wait for tokens"
