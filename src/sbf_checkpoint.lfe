@@ -164,8 +164,9 @@
     (lists:foreach
      (lambda (checkpoint)
        (let ((timestamp (maps:get 'timestamp checkpoint)))
-         (when (< timestamp cutoff-time)
-           (delete (maps:get 'id checkpoint)))))
+         (if (< timestamp cutoff-time)
+           (delete (maps:get 'id checkpoint))
+           'ok))))
      all-checkpoints)))
 
 (defun get_checkpoint_info (checkpoint-id)
