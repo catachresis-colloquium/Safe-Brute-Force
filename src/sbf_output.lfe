@@ -1,3 +1,4 @@
+;;; -*- coding: utf-8 -*-
 ;;;; SafeBruteForce Output Manager
 ;;;; Handles result aggregation, filtering, and clean output formatting
 
