@@ -1,3 +1,4 @@
+;;; -*- coding: utf-8 -*-
 ;;;; SafeBruteForce Main Entry Point
 ;;;; High-level API for running brute-force operations
 
