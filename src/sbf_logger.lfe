@@ -1,3 +1,4 @@
+;;; -*- coding: utf-8 -*-
 ;;;; SafeBruteForce Logger
 ;;;; Structured logging for brute-force operations
 
