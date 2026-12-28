@@ -50,7 +50,7 @@
           (let ((checkpoint-data (binary_to_term binary-data)))
             (tuple 'ok checkpoint-data))
           (catch
-            ((tuple type error)
+            ((tuple type error _stacktrace)
              (tuple 'error (tuple 'invalid_checkpoint type error))))))
        ((tuple 'error reason)
         (tuple 'error reason))))
@@ -190,7 +190,7 @@
                             'successes successes
                             'filepath filepath)))
           (catch
-            ((tuple type error)
+            ((tuple type error _stacktrace)
              (tuple 'error (tuple 'invalid_checkpoint type error))))))
        ((tuple 'error reason)
         (tuple 'error reason))))
