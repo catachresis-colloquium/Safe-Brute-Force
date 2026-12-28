@@ -154,7 +154,7 @@
    (lambda (month)
      (lists:flatmap
       (lambda (day)
-        (let ((m (pad-zero month))
+        (let* ((m (pad-zero month))
               (d (pad-zero day))
               (y (integer_to_list year))
               (yy (string:slice y 2 2)))
@@ -186,7 +186,7 @@
 (defun custom_pattern (pattern-fn)
   "Generate patterns using a custom function
    pattern-fn should return a list of patterns"
-  (pattern-fn))
+  (funcall pattern-fn))
 
 ;;; ============================================================
 ;;; Utility Functions
