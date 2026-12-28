@@ -154,7 +154,7 @@
     (io:format "| Success Rate:    ~-30.2f% |~n" (list success-rate))
     (io:format "+====================================================+~n")
     (if (> (length patterns) 0)
-      (begin
+      (progn
         (io:format "~nSuccessful Patterns:~n")
         (lists:foreach
          (lambda (pattern)
