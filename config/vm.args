@@ -1,8 +1,8 @@
 ## Name of the node
 -name safe_brute_force@127.0.0.1
 
-## Cookie for distributed erlang
--setcookie safe_brute_force_cookie
+## No cookie here: a literal in the repository is public. Without one, Erlang
+## uses the random cookie in ~/.erlang.cookie and creates it if missing.
 
 ## Heartbeat management; auto-restarts VM if it dies or becomes unresponsive
 -heart
